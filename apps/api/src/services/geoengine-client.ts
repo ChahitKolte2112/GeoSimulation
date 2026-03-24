@@ -6,7 +6,7 @@ let client: AxiosInstance | null = null;
 function getClient(): AxiosInstance {
   if (!client) {
     client = axios.create({
-      baseURL: config.MIROFISH_URL,
+      baseURL: config.GEOENGINE_URL,
       timeout: 120000, // 2min timeout for long simulations
       headers: { "Content-Type": "application/json" },
     });
@@ -41,7 +41,7 @@ export interface ChatWithAgentParams {
   history?: Array<{ role: string; content: string }>;
 }
 
-export const mirofishClient = {
+export const geoengineClient = {
   async health(): Promise<{ status: string }> {
     const { data } = await getClient().get("/health");
     return data;

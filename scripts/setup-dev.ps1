@@ -73,7 +73,7 @@ pnpm install
 # Setup Python virtual environment
 Write-Host ""
 Write-Host "--- Setting up Python environment ---" -ForegroundColor Cyan
-Push-Location services/mirofish
+Push-Location services/geoengine
 if (-not (Test-Path ".venv")) {
     python -m venv .venv
     Write-Host "[OK] Created Python virtual environment" -ForegroundColor Green
@@ -93,5 +93,5 @@ Write-Host ""
 Write-Host "Start development:" -ForegroundColor Cyan
 Write-Host "  API:      pnpm dev:api" -ForegroundColor White
 Write-Host "  Web:      pnpm dev:web" -ForegroundColor White
-Write-Host "  MiroFish: cd services/mirofish && .venv\Scripts\activate && uvicorn main:app --reload --port 8000" -ForegroundColor White
+Write-Host "  GeoEngine: cd services/geoengine && .venv\Scripts\activate && uvicorn main:app --reload --port 8000" -ForegroundColor White
 Write-Host "  All:      pnpm dev" -ForegroundColor White

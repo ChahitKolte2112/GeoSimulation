@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { asyncHandler, AppError } from "../middleware/error-handler.js";
 import * as agentQueries from "../db/queries/agents.js";
-import { mirofishClient } from "../services/mirofish-client.js";
+import { geoengineClient } from "../services/geoengine-client.js";
 
 const router = Router();
 
@@ -38,7 +38,7 @@ router.post("/:agentId/chat", asyncHandler(async (req, res) => {
   const historyFormatted = history.map((m) => ({ role: m.role, content: m.content }));
 
   try {
-    const result = await mirofishClient.chatWithAgent({
+    const result = await geoengineClient.chatWithAgent({
       agent_id: agent.id,
       scenario_id,
       message,

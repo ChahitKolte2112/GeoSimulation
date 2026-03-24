@@ -1,10 +1,10 @@
 import { getPool } from "../config/database.js";
-import { mirofishClient } from "./mirofish-client.js";
+import { geoengineClient } from "./geoengine-client.js";
 import type { Report } from "@geosim/shared-types";
 
 export async function generateReport(scenarioId: string): Promise<Report> {
-  // Call MiroFish to generate the report
-  const reportData = await mirofishClient.generateReport(scenarioId) as Record<string, unknown>;
+  // Call GeoEngine to generate the report
+  const reportData = await geoengineClient.generateReport(scenarioId) as Record<string, unknown>;
 
   // Persist to database
   const pool = getPool();

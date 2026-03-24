@@ -4,7 +4,7 @@ import { asyncHandler, AppError } from "../middleware/error-handler.js";
 import { simulationLimiter } from "../middleware/rate-limit.js";
 import * as scenarioQueries from "../db/queries/scenarios.js";
 import * as agentQueries from "../db/queries/agents.js";
-import { mirofishClient } from "../services/mirofish-client.js";
+import { geoengineClient } from "../services/geoengine-client.js";
 import { broadcastToScenario } from "../services/websocket.js";
 import { config } from "../config/index.js";
 
@@ -79,11 +79,11 @@ router.post("/:id/run", simulationLimiter, asyncHandler(async (req, res) => {
   });
 
   try {
-    const result = await mirofishClient.startSimulation({
+    const result = await geoengineClient.startSimulation({
       scenario_id: scenario.id,
       seed_text: scenario.seed_text,
       max_turns: scenario.max_turns,
-      callback_url: config.MIROFISH_CALLBACK_URL,
+      callback_url: config.GEOENGINE_CALLBACK_URL,
     });
 
     // Persist agents to DB
@@ -103,7 +103,7 @@ router.post("/:id/run", simulationLimiter, asyncHandler(async (req, res) => {
     }
 
     // Start the full run in background
-    mirofishClient.runSimulation(scenario.id, scenario.max_turns, config.MIROFISH_CALLBACK_URL)
+    geoengineClient.runSimulation(scenario.id, scenario.max_turns, config.GEOENGINE_CALLBACK_URL)
       .catch(async (err) => {
         console.error("Simulation run failed:", err);
         await scenarioQueries.updateScenarioStatus(scenario.id, "failed");
@@ -128,10 +128,10 @@ router.post("/:id/step", simulationLimiter, asyncHandler(async (req, res) => {
   const count = parseInt(req.body.count) || 1;
 
   try {
-    const result = await mirofishClient.stepSimulation({
+    const result = await geoengineClient.stepSimulation({
       scenario_id: scenario.id,
       count,
-      callback_url: config.MIROFISH_CALLBACK_URL,
+      callback_url: config.GEOENGINE_CALLBACK_URL,
     });
 
     res.json({ success: true, data: result });
@@ -149,11 +149,11 @@ router.post("/:id/inject", simulationLimiter, asyncHandler(async (req, res) => {
   if (!event_text) throw new AppError(400, "event_text is required");
 
   try {
-    const result = await mirofishClient.injectEvent({
+    const result = await geoengineClient.injectEvent({
       scenario_id: scenario.id,
       event_text,
       target_agents,
-      callback_url: config.MIROFISH_CALLBACK_URL,
+      callback_url: config.GEOENGINE_CALLBACK_URL,
     });
 
     res.json({ success: true, data: result });

@@ -10,7 +10,7 @@ function param(req: { params: Record<string, unknown> }, key: string): string {
   return req.params[key] as string;
 }
 
-// Webhook: MiroFish posts events here
+// Webhook: GeoEngine posts events here
 router.post("/webhook", asyncHandler(async (req, res) => {
   const { scenario_id, events, tensions, status, current_turn } = req.body;
 
